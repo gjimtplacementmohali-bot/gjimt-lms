@@ -2,7 +2,7 @@
 const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbwJ0EJOMK-vFi5NqlP2vc93pkI7-EgF6dxVAem-gj_T-JVRPOiF0MjT90ye7rsojYGAJA/exec',
   COUNSELORS: ['Ms. Namneet', 'Ms. Gurpreeti', 'Ms. Amrit'],   // "Other" is added automatically
-  PROGRAMS: ['BBA', 'BCA', 'B.Com (Hons.)', 'Other'],
+  PROGRAMS: ['BBA', 'BBA with AI', 'BCA', 'BCA with AI', 'BCA with Data Science', 'BCA with Full Stack Development', 'B.Com (Hons.)', 'B.Com with AI', 'MBA', 'MBA with AI', 'MCA', 'MCA with AI', 'AI Workshop', 'Other'],
   CATEGORIES: ['General', 'SC', 'BC', 'OBC', 'EWS', 'Other'],
   SOURCES: ['Social Media', 'Newspaper', 'Referral', 'Walk-in', 'School Visit', 'Website', 'Other']
 };
