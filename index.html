@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GJIMT – Workshop Registration</title>
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="logo.jpg" alt="Gian Jyoti Institute of Management and Technology – NAAC Accredited">
+  <nav>
+    <button class="tab on" data-v="form">Workshop registration</button>
+    <button class="tab" data-v="admin">Admin dashboard</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Workshop Registration – UG</h2>
+  <p>Register for the GJIMT workshop. Aspire. Achieve. Ascend.</p>
+</section>
+
+<main id="view-form">
+  <section id="gate" class="card narrow">
+    <h3>Enter workshop password</h3>
+    <p>Ask the registration desk for the password to open the form.</p>
+    <input type="password" id="wpass" placeholder="Password" autocomplete="off">
+    <button class="btn" id="unlockBtn">Open registration form</button>
+    <p id="gateMsg" class="bad" role="status"></p>
+  </section>
+
+  <form id="enq" class="card formcard" hidden novalidate>
+    <div id="fields" class="grid"></div>
+    <div class="foot"><button class="btn" type="submit">Register student</button><span id="formMsg" role="status"></span></div>
+  </form>
+</main>
+
+<main id="view-admin" hidden>
+  <section id="login" class="card narrow">
+    <h3>Admin sign in</h3>
+    <p>Enter the admin PIN to load registrations from Google Sheet.</p>
+    <input type="password" id="pin" placeholder="Admin PIN">
+    <button class="btn" id="loginBtn">Load registrations</button>
+    <p id="loginMsg" class="bad" role="status"></p>
+  </section>
+
+  <section id="dash" hidden>
+    <div class="filters">
+      <label>Period
+        <select id="period">
+          <option value="today">Today</option><option value="week">This week</option>
+          <option value="month" selected>This month</option><option value="all">All time</option>
+          <option value="custom">Custom range</option>
+        </select></label>
+      <label class="cust" hidden>From <input type="date" id="from"></label>
+      <label class="cust" hidden>To <input type="date" id="to"></label>
+      <label>Counselor <select id="cn"><option value="all">All counselors</option></select></label>
+      <label>Search <input type="search" id="q" placeholder="Name, phone, school"></label>
+      <button class="btn" id="refresh">Refresh</button>
+      <button class="btn dark" id="xl">Download Excel</button>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="charts">
+      <figure><figcaption>Counselor-wise registrations <button data-c="cCn">Save PNG</button></figcaption><canvas id="cCn"></canvas></figure>
+      <figure><figcaption>Program-wise <button data-c="cPr">Save PNG</button></figcaption><canvas id="cPr"></canvas></figure>
+      <figure><figcaption>Registrations by day <button data-c="cDay">Save PNG</button></figcaption><canvas id="cDay"></canvas></figure>
+      <figure><figcaption>How students heard about GJIMT <button data-c="cSrc">Save PNG</button></figcaption><canvas id="cSrc"></canvas></figure>
+    </div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+  </section>
+</main>
+
+<footer class="foot-site">
+   <span>Phase 2, Mohali (Near Bassi Theatre), Sector 54, Chandigarh, Punjab 160055 &nbsp;|&nbsp; Admission: +91-9914433199 &nbsp;|&nbsp; gjimt@gjimt.ac.in</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
